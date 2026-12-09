@@ -5,7 +5,7 @@ License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: SEO, XML sitemap, Readability, Schema, llms.txt
 Tested up to: 7.2
-Stable tag: 29.1-RC2
+Stable tag: 29.1-RC3
 Requires PHP: 7.4
 
 Real-time SEO guidance, schema, and AI built in. Help search engines and AI systems understand your content. All AI tools included, no hidden fees.
@@ -281,6 +281,7 @@ Release date: 2026-12-15
 #### Other
 
 * Aligns the `yoast-seo/update-post-seo-data` ability with the settings UI for WooCommerce products.
+* Improves compatibility with WooCommerce 11.4 by keeping the `og:type` set by Yoast SEO on the shop page, products and product category, brand and tag pages.
 
 = 29.0 =
 
