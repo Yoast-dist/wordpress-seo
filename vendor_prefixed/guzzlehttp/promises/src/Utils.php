@@ -42,11 +42,13 @@ final class Utils
         $promise = new \YoastSEO_Vendor\GuzzleHttp\Promise\Promise([$queue, 'run']);
         $queue->add(function () use($task, $promise) : void {
             try {
-                if (\YoastSEO_Vendor\GuzzleHttp\Promise\Is::pending($promise)) {
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($promise)) {
                     $promise->resolve($task());
                 }
             } catch (\Throwable $e) {
-                $promise->reject($e);
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($promise)) {
+                    $promise->reject($e);
+                }
             }
         });
         return $promise;
@@ -134,7 +136,7 @@ final class Utils
         $promise = \YoastSEO_Vendor\GuzzleHttp\Promise\Each::of($promises, function ($value, $idx) use(&$results) : void {
             $results[$idx] = $value;
         }, function ($reason, $idx, \YoastSEO_Vendor\GuzzleHttp\Promise\Promise $aggregate) : void {
-            if (\YoastSEO_Vendor\GuzzleHttp\Promise\Is::pending($aggregate)) {
+            if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($aggregate)) {
                 $aggregate->reject($reason);
             }
         })->then(function () use(&$results) {
@@ -149,7 +151,7 @@ final class Utils
                     return $results;
                 }
                 foreach ($promises as $promise) {
-                    if (\YoastSEO_Vendor\GuzzleHttp\Promise\Is::pending($promise)) {
+                    if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($promise)) {
                         return self::all($promises, $recursive);
                     }
                 }
@@ -178,7 +180,7 @@ final class Utils
         $results = [];
         $rejections = [];
         return \YoastSEO_Vendor\GuzzleHttp\Promise\Each::of($promises, function ($value, $idx, \YoastSEO_Vendor\GuzzleHttp\Promise\PromiseInterface $p) use(&$results, $count) : void {
-            if (\YoastSEO_Vendor\GuzzleHttp\Promise\Is::settled($p)) {
+            if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isSettled($p)) {
                 return;
             }
             $results[$idx] = $value;
