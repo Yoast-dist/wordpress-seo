@@ -34,10 +34,12 @@ class FulfilledPromise implements \YoastSEO_Vendor\GuzzleHttp\Promise\PromiseInt
         $p = new \YoastSEO_Vendor\GuzzleHttp\Promise\Promise([$queue, 'run']);
         $value = $this->value;
         $queue->add(static function () use($p, $value, $onFulfilled) : void {
-            if (\YoastSEO_Vendor\GuzzleHttp\Promise\Is::pending($p)) {
-                try {
+            try {
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($p)) {
                     $p->resolve($onFulfilled($value));
-                } catch (\Throwable $e) {
+                }
+            } catch (\Throwable $e) {
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($p)) {
                     $p->reject($e);
                 }
             }

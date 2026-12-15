@@ -34,12 +34,14 @@ class RejectedPromise implements \YoastSEO_Vendor\GuzzleHttp\Promise\PromiseInte
         $reason = $this->reason;
         $p = new \YoastSEO_Vendor\GuzzleHttp\Promise\Promise([$queue, 'run']);
         $queue->add(static function () use($p, $reason, $onRejected) : void {
-            if (\YoastSEO_Vendor\GuzzleHttp\Promise\Is::pending($p)) {
-                try {
+            try {
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($p)) {
                     // Return a resolved promise if onRejected does not throw.
                     $p->resolve($onRejected($reason));
-                } catch (\Throwable $e) {
-                    // onRejected threw, so return a rejected promise.
+                }
+            } catch (\Throwable $e) {
+                // onRejected threw, so return a rejected promise.
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($p)) {
                     $p->reject($e);
                 }
             }
