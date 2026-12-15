@@ -20,7 +20,15 @@ final class Create
             $wfn = \method_exists($value, 'wait') ? [$value, 'wait'] : null;
             $cfn = \method_exists($value, 'cancel') ? [$value, 'cancel'] : null;
             $promise = new \YoastSEO_Vendor\GuzzleHttp\Promise\Promise($wfn, $cfn);
-            $value->then([$promise, 'resolve'], [$promise, 'reject']);
+            try {
+                $value->then([$promise, 'resolve'], [$promise, 'reject']);
+            } catch (\Throwable $e) {
+                if (\YoastSEO_Vendor\GuzzleHttp\Promise\State::isPending($promise)) {
+                    // The thenable may still hold the callbacks.
+                    $promise = new \YoastSEO_Vendor\GuzzleHttp\Promise\Promise();
+                    $promise->reject($e);
+                }
+            }
             return $promise;
         }
         return new \YoastSEO_Vendor\GuzzleHttp\Promise\FulfilledPromise($value);

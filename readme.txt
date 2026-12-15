@@ -5,7 +5,7 @@ License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: SEO, XML sitemap, Readability, Schema, llms.txt
 Tested up to: 7.2
-Stable tag: 29.2-RC1
+Stable tag: 29.2-RC2
 Requires PHP: 7.4
 
 Real-time SEO guidance, schema, and AI built in. Help search engines and AI systems understand your content. All AI tools included, no hidden fees.
@@ -263,7 +263,7 @@ Your question has most likely been answered on our help center: [yoast.com/help/
 
 = 29.2 =
 
-Release date: 2026-12-29
+Release date: 2027-01-05
 
 #### Enhancements
 
@@ -272,9 +272,8 @@ Release date: 2026-12-29
 
 #### Other
 
-* Bumps `react-animate-height` in `packages/js` from v2 to v3.
 * Corrects the license declared in `composer.json` to `GPL-3.0-or-later`.
-* Skips the deprecated-package comment when a fork pull request cannot post it. Props to @faisalahammad.
+* Skips the deprecated-package comment when a fork pull request cannot post it. Props to [@faisalahammad](https://github.com/faisalahammad).
 
 = 29.1 =
 
