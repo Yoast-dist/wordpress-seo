@@ -5,7 +5,7 @@ License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: SEO, XML sitemap, Readability, Schema, llms.txt
 Tested up to: 7.2
-Stable tag: 29.2-RC3
+Stable tag: 29.2-RC4
 Requires PHP: 7.4
 
 Real-time SEO guidance, schema, and AI built in. Help search engines and AI systems understand your content. All AI tools included, no hidden fees.
@@ -270,6 +270,10 @@ Release date: 2027-01-05
 * Adds request and permission checks to AJAX notification retrieval. Props to [jdevalk](https://github.com/jdevalk).
 * Adds the Image alt attributes assessment to the SEO analysis of posts, pages and custom post types.
 * Improves the bulk editor's layout on small viewports by making the table toolbar, action bar, and manual-review actions responsive.
+
+#### Bugfixes
+
+* Fixes a bug where shortcodes in the search query were executed when the Breadcrumbs block was shown on search results pages.
 
 #### Other
 
